@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Agent</title>
+<style>
+:root{--navy:#14233d;--navy2:#1d3458;--blue:#2864e8;--bg:#f3f6fb;--ink:#17243b;--muted:#71809a;--line:#e5eaf2;--green:#16865f;--amber:#b87913;--red:#c74750;--white:#fff;--shadow:0 4px 14px rgba(0,0,0,.04)}
+body.dark-mode{--navy:#0f1825;--navy2:#162238;--blue:#4a7fff;--bg:#0d1420;--ink:#e3ebf7;--muted:#8b9ab3;--line:#26334a;--green:#20b07a;--amber:#e0a63c;--red:#ef5a68;--white:#1a2538;--shadow:0 4px 14px rgba(0,0,0,.3)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif;transition:background .25s,color .25s}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#eaf1ff,#f7f9fd)}
+body.dark-mode .login-wrap{background:linear-gradient(135deg,#0d1420,#111a2b)}
+.login{width:min(440px,100%);background:var(--white);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 18px 55px #1c31551a}
+.logo{width:48px;height:48px;border-radius:14px;background:var(--blue);color:white;display:grid;place-items:center;font-size:24px;margin-bottom:16px}
+.login h1{margin:0 0 4px;font-size:23px}.muted{color:var(--muted)}
+.field{margin:15px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;outline:none;background:var(--white);color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#8eafff;box-shadow:0 0 0 3px #e9f0ff}
+.btn{border:1px solid var(--line);background:var(--white);color:var(--ink);padding:10px 14px;border-radius:9px;font-weight:600;transition:.15s}
+.btn:hover{background:#f8faff}body.dark-mode .btn:hover{background:#26334a}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+.btn.primary:hover{background:#1a52c9}
+.btn.danger{color:var(--red);border-color:#f0c0c4}
+.btn.success{background:var(--green);border-color:var(--green);color:#fff}
+.btn.sm{padding:6px 10px;font-size:11px}
+.btn:disabled{opacity:.5;cursor:not-allowed}.full{width:100%}
+.demo-note{background:#fff8e9;border:1px solid #f2dfb7;color:#76551b;border-radius:9px;padding:11px;font-size:12px;margin-top:16px}
+body.dark-mode .demo-note{background:#2a2410;border-color:#5a4718;color:#d4b566}
+.developer-credit{text-align:center;font-size:10px;color:var(--muted);margin-top:18px;line-height:1.5}
+.developer-credit b{color:var(--blue)}
+.app{display:flex;min-height:100vh}
+.sidebar{width:250px;background:var(--navy);color:#dce6f5;padding:20px 14px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{font-weight:750;color:white;font-size:17px;padding:8px 10px 24px}
+.brand small{display:block;color:#9fb2ce;font-weight:400;font-size:11px}
+.navlabel{font-size:10px;color:#8ea3c2;letter-spacing:1.2px;padding:12px}
+.nav button{width:100%;border:0;background:transparent;color:#d2dced;text-align:left;padding:11px 12px;border-radius:8px;margin:2px 0;transition:.15s}
+.nav button:hover,.nav button.active{background:#29466f;color:white}
+.sidefoot{margin-top:auto;border-top:1px solid #30425e;padding:15px 10px;color:#9fb2ce;font-size:10px;line-height:1.6}
+.sidefoot b{color:white}
+.main{flex:1;min-width:0}
+.top{height:68px;background:var(--white);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;box-shadow:var(--shadow);position:sticky;top:0;z-index:10}
+.topright{display:flex;align-items:center;gap:10px}
+.content{padding:28px;max-width:1400px;margin:auto}
+.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px;flex-wrap:wrap}
+.heading h1{margin:0 0 4px;font-size:25px}.heading p{margin:0;color:var(--muted)}
+.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+.stat,.panel{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow)}
+.stat small{color:var(--muted)}.value{font-size:26px;font-weight:750;margin:10px 0 2px}
+.two{grid-template-columns:1.3fr 1fr}.panel h3{margin:0 0 14px;font-size:15px;font-weight:700}
+.tablewrap{overflow:auto;border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:12px}
+th{color:var(--muted);text-transform:uppercase;font-size:10px;letter-spacing:.6px;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:20px;padding:4px 10px;font-size:10px;font-weight:700;background:#eaf7f1;color:var(--green)}
+body.dark-mode .pill{background:#113a28;color:var(--green)}
+.pill.pending{background:#fff4df;color:var(--amber)}body.dark-mode .pill.pending{background:#3a2f12}
+.pill.suspended,.pill.inactive{background:#fcebed;color:var(--red)}body.dark-mode .pill.suspended,body.dark-mode .pill.inactive{background:#3a1418}
+.pill.confirmed{background:#e6f0ff;color:var(--blue)}body.dark-mode .pill.confirmed{background:#152a5c;color:#7aa5ff}
+.pill.completed{background:#e6f7ed;color:var(--green)}body.dark-mode .pill.completed{background:#113a28}
+.pill.cancelled{background:#fcebed;color:var(--red)}body.dark-mode .pill.cancelled{background:#3a1418}
+.notice{padding:12px 14px;border-radius:9px;background:#eef4ff;border:1px solid #dce7ff;color:#365a9b;margin-bottom:16px;font-size:12px}
+body.dark-mode .notice{background:#152238;border-color:#26334a;color:#8bb4ff}
+.actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.empty{text-align:center;color:var(--muted);padding:22px}
+.toast{position:fixed;right:20px;bottom:20px;background:#14233d;color:white;padding:12px 18px;border-radius:9px;display:none;z-index:9999;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:13px}
+.modal-overlay{position:fixed;inset:0;background:rgba(10,25,50,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;backdrop-filter:blur(3px)}
+.modal{background:var(--white);border-radius:16px;width:min(720px,100%);max-height:90vh;overflow-y:auto;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.modal h2{margin:0 0 4px;font-size:20px}.modal .sub{color:var(--muted);font-size:12px;margin-bottom:18px}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.form-grid .full-col{grid-column:1/-1}
+.avatar-wrap{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--line);background:var(--bg);display:grid;place-items:center;font-size:26px;color:var(--muted);flex-shrink:0;overflow:hidden}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.avatar-upload{position:relative;overflow:hidden}
+.avatar-upload input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.img-preview{width:100%;max-height:220px;object-fit:contain;border:1px solid var(--line);border-radius:10px;margin-top:8px;background:var(--bg)}
+.report-img{max-width:100%;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.update-banner{position:fixed;bottom:20px;left:20px;background:var(--blue);color:white;padding:12px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:9998;display:none;font-size:13px;max-width:400px}
+.update-banner button{background:white;color:var(--blue);border:0;padding:6px 12px;border-radius:6px;font-weight:700;margin-left:8px;cursor:pointer}
+@media(max-width:850px){.app{display:block}.sidebar{width:100%;padding:10px}.brand{padding:4px 8px 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto}.sidefoot{display:none}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.content{padding:18px 12px}.top{padding:0 14px}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="loginScreen" class="login-wrap">
+ <div class="login">
+  <div class="logo">✈</div><h1>TravelDesk <span style="font-size:14px;color:var(--muted)">v2.0</span></h1><div class="muted">Multi-Agency Management System</div>
+  <div class="field"><label>Login as</label><select id="loginRole"><option value="admin">Super Admin</option><option value="agency">Agency Account</option></select></div>
+  
+  <div id="adminLoginFields">
+   <div class="field"><label>Admin Password</label><input id="adminPassword" type="password" placeholder="Enter admin password"></div>
+  </div>
+
+  <div id="agencyLoginFields" class="hidden">
+   <div class="field"><label>Agency Email</label><input id="loginEmail" type="email" placeholder="island@example.com"></div>
+   <div class="field"><label>Password</label><input id="loginPassword" type="password" placeholder="Enter demo password"></div>
+  </div>
+  
+  <button class="btn primary full" onclick="login()">Login</button>
+  <div class="demo-note"><b>Demo access:</b><br>Super Admin: Default Password is <b>admin123</b><br>Agency: island@example.com / demo123</div>
+  <div class="developer-credit">Developed by <b>Mahendran Prasanth</b>, Murunkan, Mannar<br>📞 <b>0773223611</b></div>
+ </div>
+</section>
+<div id="app" class="app hidden">
+ <aside class="sidebar">
+  <div class="brand">✈ TravelDesk<small>Multi-Agency Management</small></div>
+  <div class="navlabel">WORKSPACE</div>
+  <nav class="nav" id="nav"></nav>
+  <div class="sidefoot">
+    <b>TRAVELDESK v2.0</b><br>
+    SQLite · Cloud Backup · SMS<br><br>
+    Developed by<br>
+    <b>Mahendran Prasanth</b><br>
+    Murunkan, Mannar<br>
+    📞 0773223611
+  </div>
+ </aside>
+ <main class="main">
+  <header class="top">
+    <div><span class="muted">Workspace / </span><b id="crumb">Dashboard</b></div>
+    <div class="topright">
+      <span id="who" class="muted"></span>
+      <button class="btn" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+      <button class="btn" onclick="logout()">Logout</button>
+    </div>
+  </header>
+  <div class="content" id="content"></div>
+ </main>
+</div>
+<div id="toast" class="toast"></div>
+<div id="updateBanner" class="update-banner">
+  <span id="updateText">Update available!</span>
+  <button onclick="installUpdate()">Install Now</button>
+</div>
+<div id="modalRoot"></div>
+
+<script>
+/* ============================================================
+   ADMIN PASSWORD MANAGEMENT
+   ============================================================ */
+function getAdminPassword() {
+  return localStorage.getItem('traveldesk-admin-pass') || 'admin123';
+}
+
+function changeAdminPassword() {
+  const current = document.getElementById('currAdminPass').value;
+  const newPass = document.getElementById('newAdminPass').value;
+  const confirmPass = document.getElementById('confirmAdminPass').value;
+
+  if (current !== getAdminPassword()) {
+    toast('Current password is incorrect!');
+    return;
+  }
+  if (newPass.length < 4) {
+    toast('New password must be at least 4 characters.');
+    return;
+  }
+  if (newPass !== confirmPass) {
+    toast('New passwords do not match!');
+    return;
+  }
+
+  localStorage.setItem('traveldesk-admin-pass', newPass);
+  toast('✅ Admin password changed successfully!');
+  closeModal();
+}
+
+/* ============================================================
+   THEME
+   ============================================================ */
+function applyTheme(isDark){
+  document.body.classList.toggle('dark-mode', isDark);
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+  localStorage.setItem('traveldesk-theme', isDark ? 'dark' : 'light');
+}
+function toggleTheme(){ applyTheme(!document.body.classList.contains('dark-mode')); }
+(function initTheme(){ applyTheme(localStorage.getItem('traveldesk-theme') === 'dark'); })();
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let agencies = [], vehicles = [], bookings = [], drivers = [], customers = [], expenses = [];
+let currentUser = null, currentRole = null, activePage = 'dashboard';
+let appConfig = {};
+
+/* Android WebView local-first storage adapter.
+   This preserves data on this device. Shared multi-device sync needs a configured backend. */
+(function(){
+  const KEYS = {agencies:'ta_agencies',vehicles:'ta_vehicles',bookings:'ta_bookings',
+    drivers:'ta_drivers',customers:'ta_customers',expenses:'ta_expenses'};
+  function read(k){ try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []} }
+  function write(k,v){ localStorage.setItem(k,JSON.stringify(v)); }
+  agencies=read(KEYS.agencies); vehicles=read(KEYS.vehicles); bookings=read(KEYS.bookings);
+  drivers=read(KEYS.drivers); customers=read(KEYS.customers); expenses=read(KEYS.expenses);
+  if(!agencies.length){
+    agencies=[{id:'AG-001',name:'Island Travels',email:'island@example.com',location:'Sri Lanka',
+      phone:'+94770000000',status:'Active',password:'demo123',vehicles:0,drivers:0,
+      customers:0,bookings:0,revenue:'LKR 0',avatar:null}];
+    write(KEYS.agencies,agencies);
+  }
+  window.__taPersist = function(){
+    write(KEYS.agencies,agencies);write(KEYS.vehicles,vehicles);write(KEYS.bookings,bookings);
+    write(KEYS.drivers,drivers);write(KEYS.customers,customers);write(KEYS.expenses,expenses);
+  };
+})();
+async function reloadData(){ /* localStorage is the offline database */ }
+async function dbSave(table,record){
+  const map={agencies,vehicles,bookings,drivers,customers,expenses};
+  const list=map[table]; if(!list) return;
+  const i=list.findIndex(x=>x.id===record.id);
+  if(i<0) list.push(record); else list[i]=record;
+  window.__taPersist();
+}
+async function dbUpdate(table,id,updates){
+  const map={agencies,vehicles,bookings,drivers,customers,expenses};
+  const item=(map[table]||[]).find(x=>x.id===id);
+  if(item) Object.assign(item,updates);
+  window.__taPersist();
+}
+
+const isDesktop = false;
+
+const adminNav = [['dashboard','▦ Dashboard'],['agencies','▣ Agency Accounts'],['reports','▥ Platform Reports'],['settings','⚙ Settings']];
+const agencyNav = [['dashboard','▦ Dashboard'],['profile','◎ Agency Profile'],['bookings','▤ Bookings'],['vehicles','▰ Vehicles'],['drivers','♙ Drivers'],['customers','♧ Customers'],['payments','＄ Payments'],['expenses','↗ Expenses'],['reports','▥ Reports'],['settings','⚙ Settings']];
+const VEHICLE_TYPES = [
+ {id:'car-normal', label:'Car — Normal Service'},
+ {id:'car-wedding', label:'Car — Wedding / Luxury'},
+ {id:'van', label:'Van'},
+ {id:'kdh', label:'KDH (High Roof Van)'},
+ {id:'minibus', label:'Mini Bus'},
+ {id:'bus', label:'Bus'}
+];
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escAttr(s){return String(s??'').replace(/"/g,'&quot;')}
+function statusPill(s){
+ let c='';
+ if(['Pending','Suspended','Inactive','Maintenance','Cancelled'].includes(s)) c=s.toLowerCase();
+ else if(s==='Completed') c='completed';
+ else if(s==='Confirmed') c='confirmed';
+ else if(s==='Cancelled') c='cancelled';
+ return `<span class="pill ${c}">${esc(s)}</span>`;
+}
+let toastTimer;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',3400)}
+function nextId(prefix, list){let n=1; while(list.some(x=>x.id===prefix+String(n).padStart(3,'0'))) n++; return prefix+String(n).padStart(3,'0')}
+function vehicleLabel(typeId){return (VEHICLE_TYPES.find(t=>t.id===typeId)||{}).label || typeId}
+function fmtLKR(n){return 'LKR '+Number(n).toLocaleString('en-LK')}
+
+/* ============================================================
+   DATABASE SYNC
+   ============================================================ */
+async function reloadData(){
+  if (!isDesktop) return;
+  const res = await window.desktopAPI.dbGetAll();
+  if (res.ok) {
+    agencies = res.data.agencies;
+    vehicles = res.data.vehicles;
+    bookings = res.data.bookings.map(b => ({...b, drop: b.dropLocation, withDriver: !!b.withDriver}));
+    drivers = res.data.drivers;
+    customers = res.data.customers;
+    expenses = res.data.expenses;
+    if (currentRole === 'agency') {
+      currentUser = agencies.find(a => a.id === currentUser.id) || currentUser;
+    }
+  }
+}
+
+async function dbSave(table, record){
+  if (!isDesktop) return;
+  const res = await window.desktopAPI.dbInsert(table, record);
+  if (!res.ok) toast('DB save failed: ' + res.error);
+}
+
+async function dbUpdate(table, id, updates){
+  if (!isDesktop) return;
+  const res = await window.desktopAPI.dbUpdate(table, id, updates);
+  if (!res.ok) toast('DB update failed: ' + res.error);
+}
+
+/* ============================================================
+   AUTH & LOGIN
+   ============================================================ */
+document.getElementById('loginRole').addEventListener('change', e => {
+  const isAdmin = e.target.value === 'admin';
+  document.getElementById('agencyLoginFields').classList.toggle('hidden', isAdmin);
+  document.getElementById('adminLoginFields').classList.toggle('hidden', !isAdmin);
+});
+
+function login(){
+  const role = document.getElementById('loginRole').value;
+  
+  if (role === 'admin') { 
+    const adminPass = document.getElementById('adminPassword').value;
+    if (adminPass === getAdminPassword()) {
+      currentRole = 'admin'; 
+      currentUser = { name: 'Super Admin' }; 
+      showApp(); 
+    } else {
+      toast('Incorrect Admin Password!');
+    }
+    return; 
+  }
+
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPassword').value;
+  const a = agencies.find(x => x.email.toLowerCase() === email && x.password === pass);
+  
+  if (!a) { toast('Invalid email or password.'); return; }
+  if (a.status !== 'Active') { toast('This agency account is not active.'); return; }
+  
+  currentRole = 'agency'; currentUser = a; showApp();
+}
+
+function showApp(){
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('who').textContent = currentRole === 'admin' ? 'Super Admin' : currentUser.name + ' · ' + currentUser.id;
+  renderNav(); showPage('dashboard');
+  if (isDesktop) window.desktopAPI.checkUpdate().catch(()=>{});
+}
+
+function logout(){
+  currentUser = null; currentRole = null;
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+  document.getElementById('loginRole').value = 'admin';
+  document.getElementById('agencyLoginFields').classList.add('hidden');
+  document.getElementById('adminLoginFields').classList.remove('hidden');
+  document.getElementById('adminPassword').value = '';
+  document.getElementById('loginEmail').value = ''; document.getElementById('loginPassword').value = '';
+  closeModal();
+}
+
+function renderNav(){
+  const items = currentRole === 'admin' ? adminNav : agencyNav;
+  document.getElementById('nav').innerHTML = items.map(([p,t]) =>
+    `<button data-page="${p}" onclick="showPage('${p}')">${t}</button>`).join('');
+}
+
+function showPage(p){
+  activePage = p;
+  document.getElementById('crumb').textContent = p[0].toUpperCase() + p.slice(1);
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.page === p));
+  if (currentRole === 'admin') renderAdmin(p); else renderAgency(p);
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+function openModal(html){ document.getElementById('modalRoot').innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)closeModal()"><div class="modal">${html}</div></div>`; }
+function closeModal(){ document.getElementById('modalRoot').innerHTML = ''; }
+
+/* ============================================================
+   ADMIN VIEWS
+   ============================================================ */
+function agencyTable(withActions=false){
+  return `<div class="tablewrap"><table><thead><tr><th>Agency</th><th>ID</th><th>Location</th><th>Email</th><th>Status</th>${withActions?'<th>Admin Action</th>':''}</tr></thead><tbody>${agencies.map(a=>`<tr>
+    <td><b>${esc(a.name)}</b></td><td>${a.id}</td><td>${esc(a.location)}</td><td>${esc(a.email)}</td><td>${statusPill(a.status)}</td>
+    ${withActions?`<td><div class="actions">${a.status==='Active'?`<button class="btn danger" onclick="setStatus('${a.id}','Suspended')">Suspend</button>`:`<button class="btn primary" onclick="setStatus('${a.id}','Active')">Approve</button>`}<button class="btn" onclick="setStatus('${a.id}','Inactive')">Deactivate</button></div></td>`:''}
+  </tr>`).join('')}</tbody></table></div>`;
+}
+async function setStatus(id, status){
+  const a = agencies.find(x => x.id === id); if (!a) return;
+  a.status = status;
+  await dbUpdate('agencies', id, { status });
+  toast(a.name + ' → ' + status); showPage(activePage);
+}
+function addAgency(){
+  openModal(`<h2>Create Agency</h2><div class="sub">New agencies start as Pending.</div>
+  <div class="form-grid">
+   <div class="field full-col"><label>Agency Name *</label><input id="agName"></div>
+   <div class="field"><label>Email *</label><input id="agEmail" type="email"></div>
+   <div class="field"><label>Location</label><input id="agLocation"></div>
+   <div class="field full-col"><label>Phone</label><input id="agPhone"></div>
+  </div>
+  <div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveAgency()">Create</button></div>`);
+}
+async function saveAgency(){
+  const name = document.getElementById('agName').value.trim();
+  const email = document.getElementById('agEmail').value.trim();
+  const location = document.getElementById('agLocation').value.trim() || 'Not specified';
+  const phone = document.getElementById('agPhone').value.trim();
+  if (!name || !email.includes('@')) { toast('Name & valid email required'); return; }
+  if (agencies.some(a => a.email.toLowerCase() === email.toLowerCase())) { toast('Email exists'); return; }
+  const id = 'AG-' + String(Math.max(0, ...agencies.map(a => Number(a.id.split('-')[1]) || 0)) + 1).padStart(3, '0');
+  const rec = { id, name, email, location, phone, status: 'Pending', password: 'demo123', vehicles: 0, drivers: 0, customers: 0, bookings: 0, revenue: 'LKR 0', avatar: null };
+  await dbSave('agencies', rec);
+  await reloadData(); closeModal(); toast(id + ' created (password: demo123)'); showPage('agencies');
+}
+function renderAdmin(p){
+  if (p === 'dashboard' || p === 'reports') {
+    const active = agencies.filter(a => a.status === 'Active').length;
+    document.getElementById('content').innerHTML = `
+    <div class="heading"><div><h1>${p==='dashboard'?'Super Admin Dashboard':'Platform Reports'}</h1><p>Manage all registered agencies.</p></div>${p==='dashboard'?'<button class="btn primary" onclick="addAgency()">＋ Create Agency</button>':''}</div>
+    <div class="grid stats">
+      <div class="stat"><small>Total Agencies</small><div class="value">${agencies.length}</div></div>
+      <div class="stat"><small>Active</small><div class="value">${active}</div></div>
+      <div class="stat"><small>Pending</small><div class="value">${agencies.filter(a=>a.status==='Pending').length}</div></div>
+      <div class="stat"><small>Total Bookings</small><div class="value">${bookings.length}</div></div>
+    </div>
+    <div class="panel"><h3>Agency Overview</h3>${agencyTable()}</div>`;
+  } else if (p === 'agencies') {
+    document.getElementById('content').innerHTML = `
+    <div class="heading"><div><h1>Agency Accounts</h1><p>Manage agency access.</p></div><button class="btn primary" onclick="addAgency()">＋ Create Agency</button></div>
+    <div class="notice">Super Admin must activate accounts before login.</div>
+    <div class="panel"><h3>Registered Agencies</h3>${agencyTable(true)}</div>`;
+  } else if (p === 'settings') {
+    renderSettingsPage('admin');
+  }
+}
+
+/* ============================================================
+   AGENCY VIEWS
+   ============================================================ */
+function renderAgency(p){
+  const a = currentUser;
+  const pages = {
+    dashboard: agencyDashboardPage(a), profile: agencyProfilePage(a),
+    bookings: agencyBookingsPage(a), vehicles: agencyVehiclesPage(a),
+    drivers: agencyDriversPage(a), customers: agencyCustomersPage(a),
+    payments: agencyPaymentsPage(a), expenses: agencyExpensesPage(a),
+    reports: agencyReportsPage(a), settings: () => renderSettingsPage('agency', a)
+  };
+  const fn = pages[p]; document.getElementById('content').innerHTML = typeof fn === 'function' ? fn() : (fn || pages.dashboard);
+}
+
+function agencyDashboardPage(a){
+  const myBookings = bookings.filter(b => b.agencyId === a.id);
+  const myVehicles = vehicles.filter(v => v.agencyId === a.id);
+  const avatarHtml = a.avatar ? `<img src="${a.avatar}" onerror="this.style.display='none'">` : `<span>${esc(a.name.charAt(0).toUpperCase())}</span>`;
+  return `
+  <div class="heading"><div><h1>Welcome, ${esc(a.name)}</h1><p>${a.id} · ${esc(a.location)}</p></div>${statusPill(a.status)}</div>
+  <div class="grid stats">
+    <div class="stat"><small>Vehicles</small><div class="value">${myVehicles.length}</div></div>
+    <div class="stat"><small>Drivers</small><div class="value">${drivers.filter(d=>d.agencyId===a.id).length}</div></div>
+    <div class="stat"><small>Customers</small><div class="value">${customers.filter(c=>c.agencyId===a.id).length}</div></div>
+    <div class="stat"><small>Bookings</small><div class="value">${myBookings.length}</div></div>
+  </div>
+  <div class="grid two">
+    <div class="panel">
+      <div class="avatar-wrap"><div class="avatar">${avatarHtml}</div><div>
+        <h3 style="margin:0">${esc(a.name)}</h3><p class="muted">${a.id} · ${esc(a.location)}</p>
+        <button class="btn sm" onclick="showPage('profile')">Edit Profile</button>
+      </div></div>
+      <p><b>Email:</b> ${esc(a.email)}</p><p><b>Phone:</b> ${esc(a.phone||'—')}</p>
+    </div>
+    <div class="panel"><h3>Revenue</h3><div class="value">${a.revenue}</div>
+      <p class="muted">${myBookings.filter(b=>b.status==='Confirmed').length} confirmed bookings</p>
+      <h3 style="margin-top:18px">Quick Actions</h3>
+      <div class="actions">
+        <button class="btn primary" onclick="openBookingForm()">＋ New Booking</button>
+        <button class="btn" onclick="openVehicleForm()">＋ Add Vehicle</button>
+      </div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:15px"><h3>Recent Bookings</h3>${bookingTable(myBookings.slice(0,5))}</div>`;
+}
+
+function agencyProfilePage(a){
+  const avatarHtml = a.avatar ? `<img src="${a.avatar}" onerror="this.style.display='none'">` : `<span>${esc(a.name.charAt(0).toUpperCase())}</span>`;
+  return `<div class="heading"><div><h1>Agency Profile</h1></div>${statusPill(a.status)}</div>
+  <div class="panel" style="max-width:640px"><h3>Profile Information</h3>
+    <div class="avatar-wrap" style="margin-bottom:18px">
+      <div class="avatar" id="profileAvatarPreview">${avatarHtml}</div>
+      <div><label class="btn sm avatar-upload">📷 Upload Logo<input type="file" accept="image/*" onchange="previewAvatar(this)"></label>
+      <p class="muted" style="font-size:11px;margin:4px 0 0">JPG/PNG · Max 2MB</p></div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Agency Name</label><input id="pfName" value="${escAttr(a.name)}"></div>
+      <div class="field"><label>Email</label><input id="pfEmail" value="${escAttr(a.email)}"></div>
+      <div class="field"><label>Location</label><input id="pfLocation" value="${escAttr(a.location)}"></div>
+      <div class="field"><label>Phone</label><input id="pfPhone" value="${escAttr(a.phone||'')}"></div>
+    </div>
+    <div class="modal-actions" style="border-top:0;padding-top:0"><button class="btn primary" onclick="saveProfile()">Save Profile</button></div>
+  </div>`;
+}
+function previewAvatar(input){
+  const file = input.files[0]; if (!file) return;
+  if (file.size > 2*1024*1024) { toast('Max 2MB'); input.value = ''; return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('profileAvatarPreview').innerHTML = `<img src="${e.target.result}">`;
+    window._pendingAvatar = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+async function saveProfile(){
+  const a = currentUser;
+  a.name = document.getElementById('pfName').value.trim() || a.name;
+  a.email = document.getElementById('pfEmail').value.trim() || a.email;
+  a.location = document.getElementById('pfLocation').value.trim() || a.location;
+  a.phone = document.getElementById('pfPhone').value.trim();
+  if (window._pendingAvatar) { a.avatar = window._pendingAvatar; window._pendingAvatar = null; }
+  await dbUpdate('agencies', a.id, { name: a.name, email: a.email, location: a.location, phone: a.phone, avatar: a.avatar });
+  toast('Profile saved'); showPage('profile');
+}
+
+/* ---------- BOOKINGS ---------- */
+function bookingTable(list){
+  if (!list.length) return `<div class="empty">No bookings yet.</div>`;
+  return `<div class="tablewrap"><table><thead><tr><th>ID</th><th>Customer</th><th>Vehicle</th><th>Route</th><th>Dates</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody>${list.map(b=>{
+    const v = vehicles.find(x => x.id === b.vehicleId);
+    const docs = (b.driverLicenseImage||b.driverNicImage);
+    return `<tr>
+      <td><b>${b.id}</b>${docs?' 📎':''}</td>
+      <td>${esc(b.customerName)}<br><span class="muted" style="font-size:11px">${esc(b.customerPhone)}</span></td>
+      <td>${v?esc(v.regNo)+'<br><span class="muted" style="font-size:11px">'+vehicleLabel(v.type)+'</span>':'—'}</td>
+      <td>${esc(b.pickup)}<br><span class="muted" style="font-size:11px">→ ${esc(b.drop||b.dropLocation)}</span></td>
+      <td>${b.pickupDate}<br><span class="muted" style="font-size:11px">→ ${b.returnDate}</span></td>
+      <td>${fmtLKR(b.total)}</td>
+      <td>${statusPill(b.status)}</td>
+      <td><div class="actions">
+        <button class="btn" onclick="viewBooking('${b.id}')">View</button>
+        ${b.status==='Confirmed'?`<button class="btn success" onclick="setBookingStatus('${b.id}','Completed')">✓</button>`:''}
+        ${b.status!=='Cancelled'&&b.status!=='Completed'?`<button class="btn danger" onclick="setBookingStatus('${b.id}','Cancelled')">✕</button>`:''}
+      </div></td>
+    </tr>`;
+  }).join('')}</tbody></table></div>`;
+}
+function agencyBookingsPage(a){
+  const list = bookings.filter(b => b.agencyId === a.id);
+  return `<div class="heading"><div><h1>Bookings</h1><p>${esc(a.name)}</p></div><button class="btn primary" onclick="openBookingForm()">＋ New Booking</button></div>
+  <div class="panel"><h3>Booking History</h3>${bookingTable(list)}</div>`;
+}
+async function setBookingStatus(id, status){
+  const b = bookings.find(x => x.id === id); if (!b) return;
+  b.status = status;
+  await dbUpdate('bookings', id, { status });
+  toast(id + ' → ' + status); showPage('bookings');
+}
+function openBookingForm(){
+  const a = currentUser;
+  const myVehicles = vehicles.filter(v => v.agencyId === a.id && v.status === 'Available');
+  if (!myVehicles.length) { toast('Add available vehicle first'); return; }
+  openModal(`<h2>New Booking</h2><div class="sub">Customer info compulsory. Driver docs optional.</div>
+  <div class="form-grid">
+    <div class="field full-col"><label>Vehicle *</label><select id="bkVehicle">${myVehicles.map(v=>`<option value="${v.id}">${esc(v.regNo)} — ${vehicleLabel(v.type)}</option>`).join('')}</select></div>
+    <div class="field"><label>Customer Name *</label><input id="bkName"></div>
+    <div class="field"><label>NIC/Passport *</label><input id="bkNic"></div>
+    <div class="field"><label>Phone *</label><input id="bkPhone"></div>
+    <div class="field"><label>Email</label><input id="bkEmail" type="email"></div>
+    <div class="field"><label>Pickup *</label><input id="bkPickup"></div>
+    <div class="field"><label>Drop *</label><input id="bkDrop"></div>
+    <div class="field"><label>Pickup Date *</label><input id="bkPickupDate" type="date"></div>
+    <div class="field"><label>Return Date *</label><input id="bkReturnDate" type="date"></div>
+    <div class="field"><label>Passengers</label><input id="bkPassengers" type="number" min="1" value="1"></div>
+    <div class="field"><label>Driver?</label><select id="bkDriver"><option value="yes">With driver</option><option value="no">Self drive</option></select></div>
+    <div class="field full-col"><label>Total (LKR)</label><input id="bkTotal" type="number" min="0" value="0"></div>
+    <div class="field full-col" style="border-top:1px solid var(--line);padding-top:14px;margin-top:4px"><label style="font-weight:700">Driver Documents (optional)</label></div>
+    <div class="field"><label>License Image</label><input type="file" id="bkLicenseImg" accept="image/*" onchange="previewDoc(this,'previewLicense')"><div id="previewLicense"></div></div>
+    <div class="field"><label>NIC Image</label><input type="file" id="bkNicImg" accept="image/*" onchange="previewDoc(this,'previewNic')"><div id="previewNic"></div></div>
+    <div class="field full-col"><label>Notes</label><textarea id="bkNotes" rows="2"></textarea></div>
+  </div>
+  <div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveBooking()">Create</button></div>`);
+}
+function previewDoc(input, tid){
+  const file = input.files[0]; if (!file) return;
+  if (file.size > 3*1024*1024) { toast('Max 3MB'); input.value = ''; return; }
+  const r = new FileReader();
+  r.onload = e => { document.getElementById(tid).innerHTML = `<img src="${e.target.result}" class="img-preview">`; };
+  r.readAsDataURL(file);
+}
+async function saveBooking(){
+  const a = currentUser;
+  const vehId = document.getElementById('bkVehicle').value;
+  const name = document.getElementById('bkName').value.trim();
+  const nic = document.getElementById('bkNic').value.trim();
+  const phone = document.getElementById('bkPhone').value.trim();
+  const pickup = document.getElementById('bkPickup').value.trim();
+  const drop = document.getElementById('bkDrop').value.trim();
+  const pd = document.getElementById('bkPickupDate').value;
+  const rd = document.getElementById('bkReturnDate').value;
+  if (!name||!nic||!phone||!pickup||!drop||!pd||!rd) { toast('Fill all required'); return; }
+  if (new Date(rd) < new Date(pd)) { toast('Return before pickup'); return; }
+  const readF = (inp, cb) => { if (inp.files && inp.files[0]) { const r = new FileReader(); r.onload = e => cb(e.target.result); r.readAsDataURL(inp.files[0]); } else cb(null); };
+  readF(document.getElementById('bkLicenseImg'), lic => {
+    readF(document.getElementById('bkNicImg'), nicImg => {
+      const id = nextId('BK-', bookings);
+      const rec = {
+        id, agencyId: a.id, vehicleId: vehId,
+        customerName: name, customerPhone: phone,
+        customerEmail: document.getElementById('bkEmail').value.trim(),
+        customerNic: nic, pickup, dropLocation: drop,
+        pickupDate: pd, returnDate: rd,
+        passengers: Number(document.getElementById('bkPassengers').value) || 1,
+        withDriver: document.getElementById('bkDriver').value === 'yes' ? 1 : 0,
+        total: Number(document.getElementById('bkTotal').value) || 0,
+        status: 'Confirmed',
+        notes: document.getElementById('bkNotes').value.trim(),
+        createdAt: new Date().toISOString().slice(0,10),
+        driverLicenseImage: lic, driverNicImage: nicImg
+      };
+      dbSave('bookings', rec).then(() => {
+        if (!customers.some(c => c.agencyId === a.id && c.phone === phone)) {
+          dbSave('customers', { id: nextId('CUS-', customers), agencyId: a.id, name, phone, email: rec.customerEmail, bookings: 1 });
+        }
+        reloadData().then(() => {
+          closeModal(); toast('Booking ' + id + ' created'); showPage('bookings');
+        });
+      });
+    });
+  });
+}
+function viewBooking(id){
+  const b = bookings.find(x => x.id === id); if (!b) return;
+  const v = vehicles.find(x => x.id === b.vehicleId);
+  openModal(`<h2>Booking ${b.id}</h2><div class="sub">${statusPill(b.status)}</div>
+  <div class="form-grid">
+    <div class="field"><label>Customer</label><input value="${escAttr(b.customerName)}" readonly></div>
+    <div class="field"><label>NIC</label><input value="${escAttr(b.customerNic)}" readonly></div>
+    <div class="field"><label>Phone</label><input value="${escAttr(b.customerPhone)}" readonly></div>
+    <div class="field"><label>Email</label><input value="${escAttr(b.customerEmail||'—')}" readonly></div>
+    <div class="field"><label>Vehicle</label><input value="${v?escAttr(v.regNo)+' — '+vehicleLabel(v.type):'—'}" readonly></div>
+    <div class="field"><label>Driver</label><input value="${b.withDriver?'With driver':'Self drive'}" readonly></div>
+    <div class="field"><label>Pickup</label><input value="${escAttr(b.pickup)}" readonly></div>
+    <div class="field"><label>Drop</label><input value="${escAttr(b.drop||b.dropLocation)}" readonly></div>
+    <div class="field"><label>Dates</label><input value="${b.pickupDate} → ${b.returnDate}" readonly></div>
+    <div class="field"><label>Passengers</label><input value="${b.passengers}" readonly></div>
+    <div class="field"><label>Total</label><input value="${fmtLKR(b.total)}" readonly></div>
+    <div class="field full-col"><label>Notes</label><textarea rows="2" readonly>${esc(b.notes||'')}</textarea></div>
+    ${b.driverLicenseImage?`<div class="field full-col"><label>Driving License</label><img src="${b.driverLicenseImage}" class="report-img"></div>`:''}
+    ${b.driverNicImage?`<div class="field full-col"><label>Driver NIC</label><img src="${b.driverNicImage}" class="report-img"></div>`:''}
+  </div>
+  <div class="modal-actions">
+    <button class="btn" onclick="printReceipt('${b.id}')">🖨 Print Receipt</button>
+    <button class="btn" onclick="sendBookingSms('${b.id}')">📱 Send SMS</button>
+    <button class="btn" onclick="closeModal()">Close</button>
+  </div>`);
+}
+
+/* ---------- VEHICLES ---------- */
+function agencyVehiclesPage(a){
+  const list = vehicles.filter(v => v.agencyId === a.id);
+  return `<div class="heading"><div><h1>Vehicles</h1><p>${esc(a.name)}</p></div><button class="btn primary" onclick="openVehicleForm()">＋ Add Vehicle</button></div>
+  <div class="panel"><h3>Fleet</h3>${list.length?`<div class="tablewrap"><table><thead><tr><th>Reg</th><th>Type</th><th>Brand</th><th>Seats</th><th>Rate/Day</th><th>Status</th><th>Owner</th><th></th></tr></thead><tbody>${list.map(v=>`<tr>
+    <td><b>${esc(v.regNo)}</b></td><td>${vehicleLabel(v.type)}</td><td>${esc(v.brand)} ${esc(v.model)} (${v.year})</td><td>${v.seats}</td><td>${fmtLKR(v.ratePerDay)}</td><td>${statusPill(v.status)}</td><td>${esc((v.owner||{}).name||'—')}<br><span class="muted" style="font-size:11px">${esc((v.owner||{}).phone||'')}</span></td>
+    <td><button class="btn" onclick="viewVehicle('${v.id}')">View</button></td>
+  </tr>`).join('')}</tbody></table></div>`:`<div class="empty">No vehicles.</div>`}</div>`;
+}
+function openVehicleForm(){
+  openModal(`<h2>Add Vehicle</h2><div class="sub">Owner details compulsory.</div>
+  <div class="form-grid">
+    <div class="field full-col"><label>Type *</label><select id="vhType">${VEHICLE_TYPES.map(t=>`<option value="${t.id}">${t.label}</option>`).join('')}</select></div>
+    <div class="field"><label>Reg No *</label><input id="vhReg"></div>
+    <div class="field"><label>Brand *</label><input id="vhBrand"></div>
+    <div class="field"><label>Model *</label><input id="vhModel"></div>
+    <div class="field"><label>Year</label><input id="vhYear" type="number" value="2020"></div>
+    <div class="field"><label>Seats</label><input id="vhSeats" type="number" value="4"></div>
+    <div class="field"><label>Rate/Day</label><input id="vhRateDay" type="number" value="0"></div>
+    <div class="field"><label>Rate/Km</label><input id="vhRateKm" type="number" value="0"></div>
+    <div class="field full-col" style="border-top:1px solid var(--line);padding-top:14px;margin-top:6px"><label style="font-weight:700">Owner Details</label></div>
+    <div class="field"><label>Owner Name *</label><input id="vhOwnerName"></div>
+    <div class="field"><label>NIC *</label><input id="vhOwnerNic"></div>
+    <div class="field"><label>Phone *</label><input id="vhOwnerPhone"></div>
+    <div class="field"><label>Email</label><input id="vhOwnerEmail" type="email"></div>
+    <div class="field full-col"><label>Address</label><input id="vhOwnerAddress"></div>
+    <div class="field"><label>License No</label><input id="vhOwnerLicense"></div>
+  </div>
+  <div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveVehicle()">Save</button></div>`);
+}
+async function saveVehicle(){
+  const a = currentUser;
+  const reg = document.getElementById('vhReg').value.trim();
+  const brand = document.getElementById('vhBrand').value.trim();
+  const model = document.getElementById('vhModel').value.trim();
+  const on = document.getElementById('vhOwnerName').value.trim();
+  const onic = document.getElementById('vhOwnerNic').value.trim();
+  const oph = document.getElementById('vhOwnerPhone').value.trim();
+  if (!reg||!brand||!model||!on||!onic||!oph) { toast('Fill all required'); return; }
+  const id = nextId('VEH-', vehicles);
+  const rec = {
+    id, agencyId: a.id, regNo: reg, type: document.getElementById('vhType').value,
+    brand, model, year: Number(document.getElementById('vhYear').value)||2020,
+    seats: Number(document.getElementById('vhSeats').value)||4,
+    ratePerKm: Number(document.getElementById('vhRateKm').value)||0,
+    ratePerDay: Number(document.getElementById('vhRateDay').value)||0,
+    status: 'Available',
+    owner: { name: on, nic: onic, phone: oph,
+      email: document.getElementById('vhOwnerEmail').value.trim(),
+      address: document.getElementById('vhOwnerAddress').value.trim(),
+      licenseNo: document.getElementById('vhOwnerLicense').value.trim() }
+  };
+  await dbSave('vehicles', rec);
+  await reloadData(); closeModal(); toast('Vehicle ' + reg + ' added'); showPage('vehicles');
+}
+function viewVehicle(id){
+  const v = vehicles.find(x => x.id === id); if (!v) return;
+  const o = v.owner || {};
+  openModal(`<h2>${esc(v.regNo)}</h2><div class="sub">${vehicleLabel(v.type)} · ${statusPill(v.status)}</div>
+  <div class="form-grid">
+    <div class="field"><label>Brand/Model</label><input value="${escAttr(v.brand+' '+v.model)}" readonly></div>
+    <div class="field"><label>Year</label><input value="${v.year}" readonly></div>
+    <div class="field"><label>Seats</label><input value="${v.seats}" readonly></div>
+    <div class="field"><label>Rate/Day</label><input value="${fmtLKR(v.ratePerDay)}" readonly></div>
+    <div class="field"><label>Rate/Km</label><input value="${fmtLKR(v.ratePerKm)}" readonly></div>
+    <div class="field"><label>Owner</label><input value="${escAttr(o.name||'')}" readonly></div>
+    <div class="field"><label>NIC</label><input value="${escAttr(o.nic||'')}" readonly></div>
+    <div class="field"><label>Phone</label><input value="${escAttr(o.phone||'')}" readonly></div>
+    <div class="field"><label>Email</label><input value="${escAttr(o.email||'—')}" readonly></div>
+    <div class="field full-col"><label>Address</label><input value="${escAttr(o.address||'—')}" readonly></div>
+  </div>
+  <div class="modal-actions"><button class="btn" onclick="closeModal()">Close</button></div>`);
+}
+
+/* ---------- DRIVERS ---------- */
+function agencyDriversPage(a){
+  const list = drivers.filter(d => d.agencyId === a.id);
+  return `<div class="heading"><div><h1>Drivers</h1></div><button class="btn primary" onclick="addDriver()">＋ Add</button></div>
+  <div class="panel"><h3>Driver List</h3>${list.length?`<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>License</th><th>Status</th></tr></thead><tbody>${list.map(d=>`<tr><td>${d.id}</td><td><b>${esc(d.name)}</b></td><td>${esc(d.phone)}</td><td>${esc(d.license)}</td><td>${statusPill(d.status)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">No drivers.</div>`}</div>`;
+}
+function addDriver(){
+  openModal(`<h2>Add Driver</h2><div class="form-grid">
+    <div class="field"><label>Name *</label><input id="drvName"></div>
+    <div class="field"><label>Phone *</label><input id="drvPhone"></div>
+    <div class="field"><label>License *</label><input id="drvLicense"></div>
+    <div class="field"><label>Status</label><select id="drvStatus"><option>Available</option><option>On Trip</option><option>Inactive</option></select></div>
+  </div>
+  <div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveDriver()">Save</button></div>`);
+}
+async function saveDriver(){
+  const a = currentUser;
+  const name = document.getElementById('drvName').value.trim();
+  const phone = document.getElementById('drvPhone').value.trim();
+  const license = document.getElementById('drvLicense').value.trim();
+  if (!name||!phone||!license) { toast('Fill all'); return; }
+  await dbSave('drivers', { id: nextId('DRV-', drivers), agencyId: a.id, name, phone, license, status: document.getElementById('drvStatus').value });
+  await reloadData(); closeModal(); toast('Driver added'); showPage('drivers');
+}
+
+/* ---------- CUSTOMERS ---------- */
+function agencyCustomersPage(a){
+  const list = customers.filter(c => c.agencyId === a.id);
+  return `<div class="heading"><div><h1>Customers</h1></div></div>
+  <div class="panel"><h3>Customer List</h3>${list.length?`<div class="tablewrap"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Bookings</th></tr></thead><tbody>${list.map(c=>`<tr><td>${c.id}</td><td><b>${esc(c.name)}</b></td><td>${esc(c.phone)}</td><td>${esc(c.email||'—')}</td><td>${c.bookings}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">No customers yet.</div>`}</div>`;
+}
+
+/* ---------- PAYMENTS ---------- */
+function agencyPaymentsPage(a){
+  const list = bookings.filter(b => b.agencyId === a.id);
+  const paid = list.filter(b => b.status === 'Completed').reduce((s, b) => s + (b.total||0), 0);
+  const pending = list.filter(b => b.status === 'Confirmed').reduce((s, b) => s + (b.total||0), 0);
+  return `<div class="heading"><div><h1>Payments</h1></div></div>
+  <div class="grid stats">
+    <div class="stat"><small>Received</small><div class="value">${fmtLKR(paid)}</div></div>
+    <div class="stat"><small>Outstanding</small><div class="value">${fmtLKR(pending)}</div></div>
+    <div class="stat"><small>Total</small><div class="value">${fmtLKR(paid+pending)}</div></div>
+  </div>
+  <div class="panel"><h3>Records</h3>${list.length?`<div class="tablewrap"><table><thead><tr><th>Booking</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead><tbody>${list.map(b=>`<tr><td>${b.id}</td><td>${esc(b.customerName)}</td><td>${fmtLKR(b.total)}</td><td>${statusPill(b.status)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">No payments.</div>`}</div>`;
+}
+
+/* ---------- EXPENSES ---------- */
+function agencyExpensesPage(a){
+  const list = expenses.filter(e => e.agencyId === a.id);
+  const total = list.reduce((s, e) => s + (e.amount||0), 0);
+  return `<div class="heading"><div><h1>Expenses</h1></div><button class="btn primary" onclick="addExpense()">＋ Add</button></div>
+  <div class="stat" style="margin-bottom:15px;max-width:280px"><small>Total</small><div class="value">${fmtLKR(total)}</div></div>
+  <div class="panel"><h3>Records</h3>${list.length?`<div class="tablewrap"><table><thead><tr><th>ID</th><th>Category</th><th>Amount</th><th>Date</th><th>Note</th></tr></thead><tbody>${list.map(e=>`<tr><td>${e.id}</td><td>${esc(e.category)}</td><td>${fmtLKR(e.amount)}</td><td>${e.date}</td><td>${esc(e.note||'—')}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">No expenses.</div>`}</div>`;
+}
+function addExpense(){
+  openModal(`<h2>Add Expense</h2><div class="form-grid">
+    <div class="field"><label>Category *</label><select id="expCat"><option>Fuel</option><option>Maintenance</option><option>Insurance</option><option>Salary</option><option>Other</option></select></div>
+    <div class="field"><label>Amount *</label><input id="expAmount" type="number" min="0"></div>
+    <div class="field"><label>Date</label><input id="expDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+    <div class="field full-col"><label>Note</label><input id="expNote"></div>
+  </div>
+  <div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveExpense()">Save</button></div>`);
+}
+async function saveExpense(){
+  const a = currentUser;
+  const amount = Number(document.getElementById('expAmount').value);
+  if (!amount || amount <= 0) { toast('Enter amount'); return; }
+  await dbSave('expenses', {
+    id: nextId('EXP-', expenses), agencyId: a.id,
+    category: document.getElementById('expCat').value,
+    amount, date: document.getElementById('expDate').value,
+    note: document.getElementById('expNote').value.trim()
+  });
+  await reloadData(); closeModal(); toast('Expense added'); showPage('expenses');
+}
+
+/* ---------- REPORTS ---------- */
+function agencyReportsPage(a){
+  const myB = bookings.filter(b => b.agencyId === a.id);
+  const myV = vehicles.filter(v => v.agencyId === a.id);
+  const rev = myB.filter(b => b.status === 'Completed').reduce((s, b) => s + (b.total||0), 0);
+  const conf = myB.filter(b => b.status === 'Confirmed').reduce((s, b) => s + (b.total||0), 0);
+  const docs = myB.filter(b => b.driverLicenseImage || b.driverNicImage);
+  return `<div class="heading"><div><h1>Agency Reports</h1><p>${esc(a.name)}</p></div>
+    <div class="actions">
+      <button class="btn primary" onclick="downloadReportPDF('${a.id}')">⬇ Download PDF</button>
+      <button class="btn" onclick="gdriveBackup('agency', '${a.id}')">☁ Backup to Drive</button>
+    </div>
+  </div>
+  <div class="grid stats">
+    <div class="stat"><small>Vehicles</small><div class="value">${myV.length}</div></div>
+    <div class="stat"><small>Bookings</small><div class="value">${myB.length}</div></div>
+    <div class="stat"><small>Revenue</small><div class="value" style="font-size:18px">${fmtLKR(rev)}</div></div>
+    <div class="stat"><small>Outstanding</small><div class="value" style="font-size:18px">${fmtLKR(conf)}</div></div>
+  </div>
+  <div class="panel" style="margin-bottom:15px"><h3>By Status</h3><div class="tablewrap"><table><thead><tr><th>Status</th><th>Count</th><th>Value</th></tr></thead><tbody>${['Confirmed','Completed','Cancelled'].map(s=>{
+    const l = myB.filter(b=>b.status===s);
+    return `<tr><td>${statusPill(s)}</td><td>${l.length}</td><td>${fmtLKR(l.reduce((x,b)=>x+(b.total||0),0))}</td></tr>`;
+  }).join('')}</tbody></table></div></div>
+  <div class="panel"><h3>Driver Documents</h3>${docs.length?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">${docs.map(b=>`
+    <div style="border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)">
+      <b>${b.id}</b> — ${esc(b.customerName)}<br><span class="muted" style="font-size:11px">${esc(b.pickup)} → ${esc(b.drop||b.dropLocation)}</span>
+      ${b.driverLicenseImage?`<div style="margin-top:8px"><label class="muted" style="font-size:10px">License</label><br><img src="${b.driverLicenseImage}" class="report-img"></div>`:''}
+      ${b.driverNicImage?`<div style="margin-top:8px"><label class="muted" style="font-size:10px">NIC</label><br><img src="${b.driverNicImage}" class="report-img"></div>`:''}
+    </div>`).join('')}</div>`:`<div class="empty">No docs.</div>`}</div>`;
+}
+function downloadReportPDF(agencyId){
+  const a = agencies.find(x => x.id === agencyId); if (!a) return;
+  const myB = bookings.filter(b => b.agencyId === a.id);
+  const myV = vehicles.filter(v => v.agencyId === a.id);
+  const rev = myB.filter(b => b.status === 'Completed').reduce((s, b) => s + (b.total||0), 0);
+  const conf = myB.filter(b => b.status === 'Confirmed').reduce((s, b) => s + (b.total||0), 0);
+  const win = window.open('', '_blank');
+  win.document.write(`<!DOCTYPE html><html><head><title>Report — ${esc(a.name)}</title>
+  <style>body{font-family:Arial;padding:30px;color:#17243b}h1{color:#14233d}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #ddd;padding:8px;font-size:12px;text-align:left}th{background:#f0f4fa}.pill{padding:2px 8px;border-radius:12px;font-size:10px;font-weight:700}.confirmed{background:#e6f0ff;color:#2864e8}.completed{background:#e6f7ed;color:#16865f}.cancelled{background:#fcebed;color:#c74750}.footer{margin-top:30px;text-align:center;font-size:10px;color:#71809a;border-top:1px solid #ddd;padding-top:10px}</style></head><body>
+  <h1>${esc(a.name)} — Report</h1>
+  <p><b>ID:</b> ${a.id} · <b>Location:</b> ${esc(a.location)} · <b>Email:</b> ${esc(a.email)}</p>
+  <p><b>Generated:</b> ${new Date().toLocaleString()}</p>
+  <h3>Summary</h3>
+  <table><tr><th>Vehicles</th><th>Bookings</th><th>Revenue</th><th>Outstanding</th></tr>
+  <tr><td>${myV.length}</td><td>${myB.length}</td><td>${fmtLKR(rev)}</td><td>${fmtLKR(conf)}</td></tr></table>
+  <h3>Bookings</h3><table><tr><th>ID</th><th>Customer</th><th>Vehicle</th><th>Dates</th><th>Total</th><th>Status</th></tr>
+  ${myB.map(b=>{const v=vehicles.find(x=>x.id===b.vehicleId);const c=b.status==='Confirmed'?'confirmed':b.status==='Completed'?'completed':'cancelled';return `<tr><td>${b.id}</td><td>${esc(b.customerName)}</td><td>${v?esc(v.regNo):'—'}</td><td>${b.pickupDate} → ${b.returnDate}</td><td>${fmtLKR(b.total)}</td><td><span class="pill ${c}">${b.status}</span></td></tr>`}).join('')}
+  </table>
+  <div class="footer">Developed by Mahendran Prasanth, Murunkan, Mannar · 0773223611</div>
+  </body></html>`);
+  win.document.close();
+  win.focus();
+  setTimeout(() => win.print(), 500);
+}
+
+/* ---------- SETTINGS PAGE (merged with Password Change) ---------- */
+function renderSettingsPage(scope, a){
+  const isAdmin = scope === 'admin';
+  const title = isAdmin ? 'Platform Settings' : 'Settings';
+  document.getElementById('content').innerHTML = `
+  <div class="heading"><div><h1>${title}</h1><p>${isAdmin ? 'System configuration' : esc(a.name)}</p></div></div>
+  
+  ${isAdmin ? `
+  <div class="panel" style="max-width:800px;margin-bottom:15px">
+    <h3>🔐 Admin Security</h3>
+    <p class="muted" style="font-size:12px">Change the Super Admin password.</p>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn primary" onclick="openChangePassModal()">🔑 Change Password</button>
+    </div>
+  </div>
+  ` : ''}
+
+  <div class="panel" style="max-width:800px;margin-bottom:15px">
+    <h3>☁ Cloud & SMS Configuration</h3>
+    <p class="muted" style="font-size:12px">Configure Twilio SMS and Google Drive backup credentials.</p>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn primary" onclick="openConfigEditor()">⚙ Configure Integrations</button>
+      <button class="btn" onclick="testSms()">📱 Test SMS</button>
+    </div>
+  </div>
+  <div class="panel" style="max-width:800px;margin-bottom:15px">
+    <h3>📦 Local Data Backup</h3>
+    <p class="muted" style="font-size:12px">Export/import JSON files for local backup.</p>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn primary" onclick="doExportBackup()">⬇ Export Backup</button>
+      <button class="btn" onclick="doImportBackup()">⬆ Import Backup</button>
+      <button class="btn" onclick="doPrintPage()">🖨 Print Page</button>
+    </div>
+  </div>
+  <div class="panel" style="max-width:800px;margin-bottom:15px">
+    <h3>☁ Google Drive Cloud Backup</h3>
+    <p class="muted" style="font-size:12px">Backup ${isAdmin ? 'ALL agency data' : 'this agency data'} to Google Drive.</p>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn primary" onclick="gdriveBackup('${isAdmin ? 'super-admin' : 'agency'}'${isAdmin ? '' : `, '${a.id}'`})">☁ Backup to Google Drive</button>
+    </div>
+  </div>
+  <div class="panel" style="max-width:800px;margin-bottom:15px">
+    <h3>🔄 App Update</h3>
+    <p class="muted" style="font-size:12px">Check for new versions from GitHub.</p>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn primary" onclick="checkUpdateManually()">🔄 Check for Updates</button>
+    </div>
+  </div>
+  <div class="panel" style="max-width:800px">
+    <h3>ℹ️ About</h3>
+    <p><b>Travel Agent</b></p>
+    <p class="muted" style="font-size:12px">Multi-Agency Management System</p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+    <p style="font-size:13px"><b>Developed by:</b><br>Mahendran Prasanth<br>Murunkan, Mannar, Sri Lanka<br>📞 0773223611</p>
+    <p class="muted" style="font-size:11px;margin-top:10px">© 2025 · All rights reserved</p>
+  </div>`;
+}
+
+/* ---------- ADMIN PASSWORD CHANGE MODAL ---------- */
+function openChangePassModal(){
+  openModal(`<h2>Change Admin Password</h2><div class="sub">Update the password used to log in as Super Admin.</div>
+  <div class="form-grid">
+    <div class="field full-col"><label>Current Password *</label><input id="currAdminPass" type="password" placeholder="Enter current password"></div>
+    <div class="field"><label>New Password *</label><input id="newAdminPass" type="password" placeholder="Min 4 chars"></div>
+    <div class="field"><label>Confirm New *</label><input id="confirmAdminPass" type="password" placeholder="Re-enter new password"></div>
+  </div>
+  <div class="modal-actions">
+    <button class="btn" onclick="closeModal()">Cancel</button>
+    <button class="btn primary" onclick="changeAdminPassword()">Update Password</button>
+  </div>`);
+}
+
+/* ============================================================
+   CONFIG EDITOR (Twilio + Google Drive)
+   ============================================================ */
+async function openConfigEditor(){
+  const c = JSON.parse(localStorage.getItem('ta_integrations')||'{}');
+  const tw = c.twilio || {}; const gd = c.googleDrive || {};
+  openModal(`<h2>Integrations Configuration</h2><div class="sub">Save credentials for SMS & Cloud Backup.</div>
+  <h3 style="margin-top:15px">📱 Twilio SMS</h3>
+  <div class="form-grid">
+    <div class="field full-col"><label>Account SID</label><input id="cfgSid" value="${escAttr(tw.accountSid||'')}" placeholder="ACxxxxxxxx"></div>
+    <div class="field full-col"><label>Auth Token</label><input id="cfgToken" type="password" value="${escAttr(tw.authToken||'')}"></div>
+    <div class="field full-col"><label>From Number</label><input id="cfgFrom" value="${escAttr(tw.fromNumber||'')}" placeholder="+1xxxxxxxxxx"></div>
+  </div>
+  <h3 style="margin-top:18px">☁ Google Drive</h3>
+  <div class="form-grid">
+    <div class="field full-col"><label>Client ID</label><input id="cfgGcid" value="${escAttr(gd.clientId||'')}"></div>
+    <div class="field full-col"><label>Client Secret</label><input id="cfgGsec" type="password" value="${escAttr(gd.clientSecret||'')}"></div>
+    <div class="field full-col"><label>Refresh Token</label><input id="cfgGrt" value="${escAttr(gd.refreshToken||'')}"></div>
+  </div>
+  <div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveConfigForm()">Save</button></div>`);
+}
+async function saveConfigForm(){
+  const cfg = {
+    twilio: {
+      accountSid: document.getElementById('cfgSid').value.trim(),
+      authToken: document.getElementById('cfgToken').value.trim(),
+      fromNumber: document.getElementById('cfgFrom').value.trim()
+    },
+    googleDrive: {
+      clientId: document.getElementById('cfgGcid').value.trim(),
+      clientSecret: document.getElementById('cfgGsec').value.trim(),
+      refreshToken: document.getElementById('cfgGrt').value.trim()
+    }
+  };
+  localStorage.setItem('ta_integrations',JSON.stringify(cfg)); toast('Configuration saved on this device'); closeModal();
+}
+
+/* ============================================================
+   SMS
+   ============================================================ */
+async function sendBookingSms(id){
+  const b = bookings.find(x => x.id === id); if (!b) return;
+  const msg = `Hi ${b.customerName}, your booking ${b.id} with ${currentUser?.name||'TravelDesk'} is ${b.status}. Pickup ${b.pickupDate} from ${b.pickup}. Total ${fmtLKR(b.total)}. Thank you!`;
+  const url='sms:'+encodeURIComponent(b.customerPhone)+'?body='+encodeURIComponent(msg); location.href=url;
+}
+async function testSms(){
+  const to = prompt('Phone number to test (e.g. +94771234567):');
+  if (!to) return;
+  location.href='sms:'+encodeURIComponent(to)+'?body='+encodeURIComponent('Travel Agent test SMS');
+}
+
+/* ============================================================
+   GOOGLE DRIVE BACKUP
+   ============================================================ */
+async function gdriveBackup(scope, agencyId){
+  toast('Backing up to Google Drive...');
+  toast('Google Drive backup requires cloud API setup. Use Export Backup for now.');
+}
+
+/* ============================================================
+   LOCAL BACKUP
+   ============================================================ */
+async function doExportBackup(){
+  const data={agencies,vehicles,bookings,drivers,customers,expenses};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='travel-agent-backup.json';a.click();URL.revokeObjectURL(a.href);
+}
+async function doImportBackup(){
+  if (!confirm('This will REPLACE all data. Continue?')) return;
+  const input=document.createElement('input');input.type='file';input.accept='.json,application/json';
+  input.onchange=()=>{const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{
+    const d=JSON.parse(r.result); agencies=d.agencies||[];vehicles=d.vehicles||[];bookings=d.bookings||[];
+    drivers=d.drivers||[];customers=d.customers||[];expenses=d.expenses||[];window.__taPersist();toast('Backup imported');showPage(activePage);
+  }catch(e){toast('Invalid backup file');}};r.readAsText(f);};input.click();
+}
+function doPrintPage(){ window.print(); }
+
+/* ============================================================
+   AUTO-UPDATE
+   ============================================================ */
+async function checkUpdateManually(){
+  toast('Checking for updates...');
+  toast('App updates are provided by installing a newer APK.');
+}
+function installUpdate(){ toast('Please install the latest APK manually.'); }
+
+if (isDesktop) {
+  window.desktopAPI.onUpdateStatus(data => {
+    const banner = document.getElementById('updateBanner');
+    const text = document.getElementById('updateText');
+    if (data.status === 'available') { banner.style.display = 'flex'; text.textContent = '⬇ Downloading update...'; }
+    else if (data.status === 'ready') { banner.style.display = 'flex'; text.textContent = '✅ Update ready — click Install'; }
+    else if (data.status === 'none') { banner.style.display = 'none'; }
+    else if (data.status === 'error') { banner.style.display = 'none'; }
+  });
+}
+
+/* ============================================================
+   PRINT RECEIPT
+   ============================================================ */
+function printReceipt(bookingId){
+  const b = bookings.find(x => x.id === bookingId); if (!b) return;
+  const v = vehicles.find(x => x.id === b.vehicleId);
+  const a = agencies.find(x => x.id === b.agencyId);
+  const win = window.open('', '_blank', 'width=800,height=600');
+  win.document.write(`<!DOCTYPE html><html><head><title>Receipt — ${esc(b.id)}</title>
+  <style>@page{size:A5;margin:10mm}*{box-sizing:border-box}body{font-family:'Segoe UI',Arial;padding:20px;color:#17243b}
+  .header{text-align:center;border-bottom:3px solid #2864e8;padding-bottom:14px;margin-bottom:18px}
+  .header h1{margin:0;color:#14233d;font-size:24px}.header p{margin:4px 0;color:#71809a;font-size:12px}
+  .badge{display:inline-block;background:#e6f0ff;color:#2864e8;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;margin-top:6px}
+  .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e5eaf2;font-size:12px}.row b{color:#14233d}
+  .section{margin-top:16px}.section-title{font-size:11px;font-weight:700;color:#71809a;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+  .total-box{margin-top:20px;background:#f3f6fb;border:2px solid #2864e8;border-radius:10px;padding:14px;text-align:center}
+  .total-box .amount{font-size:26px;font-weight:800;color:#2864e8;margin:4px 0}
+  .footer{margin-top:24px;text-align:center;font-size:10px;color:#71809a;border-top:1px solid #e5eaf2;padding-top:10px}</style></head><body>
+  <div class="header"><h1>✈ ${esc(a?a.name:'TravelDesk')}</h1><p>${esc(a?a.location:'')} · ${esc(a?a.phone:'')}</p><p>${esc(a?a.email:'')}</p><div class="badge">BOOKING RECEIPT</div></div>
+  <div class="row"><span>Receipt No.</span><b>${esc(b.id)}</b></div>
+  <div class="row"><span>Date</span><b>${new Date().toLocaleString()}</b></div>
+  <div class="row"><span>Status</span><b>${esc(b.status)}</b></div>
+  <div class="section"><div class="section-title">Customer</div>
+    <div class="row"><span>Name</span><b>${esc(b.customerName)}</b></div>
+    <div class="row"><span>NIC</span><b>${esc(b.customerNic)}</b></div>
+    <div class="row"><span>Phone</span><b>${esc(b.customerPhone)}</b></div>
+  </div>
+  <div class="section"><div class="section-title">Trip Details</div>
+    <div class="row"><span>Vehicle</span><b>${v?esc(v.regNo)+' — '+vehicleLabel(v.type):'—'}</b></div>
+    <div class="row"><span>Route</span><b>${esc(b.pickup)} → ${esc(b.drop||b.dropLocation)}</b></div>
+    <div class="row"><span>Dates</span><b>${b.pickupDate} → ${b.returnDate}</b></div>
+    <div class="row"><span>Driver</span><b>${b.withDriver?'With Driver':'Self Drive'}</b></div>
+  </div>
+  <div class="total-box"><div style="font-size:11px;color:#71809a;text-transform:uppercase">Total Amount</div>
+  <div class="amount">${fmtLKR(b.total)}</div><div style="font-size:10px;color:#71809a">Payment due on pickup</div></div>
+  <div class="footer">Thank you! · Developed by Mahendran Prasanth, Murunkan, Mannar · 0773223611</div>
+  </body></html>`);
+  win.document.close(); win.focus();
+  setTimeout(() => win.print(), 500);
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.getElementById('loginRole').dispatchEvent(new Event('change'));
+(async () => {
+  if (isDesktop) {
+    await reloadData();
+    const cRes = await window.desktopAPI.configGet();
+    if (cRes.ok) appConfig = cRes.config;
+  }
+})();
+</script>
+</body>
+</html>
